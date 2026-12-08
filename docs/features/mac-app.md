@@ -92,16 +92,16 @@ without and 312 ms with; background CPU 0.01 s in 60 s; memory 25.2 MB. No measu
 - Keep SwiftPM output out of iCloud (`--scratch-path ~/Library/Caches/gitwork-mac`).
 
 ## Releasing
-One-time owner steps:
-1. `~/Library/Caches/gitwork-mac/artifacts/sparkle/Sparkle/bin/generate_keys` (after any build). It
-   stores the private key in the login Keychain and prints the public key: that is
-   `SPARKLE_PUBLIC_KEY`. Back up the private key (`generate_keys -x <file>`) somewhere safe.
-2. A "Developer ID Application" certificate, and
+One-time setup:
+1. Sparkle key: done 2026-12-08. The private key is in the owner's login Keychain (`generate_keys`);
+   the public key is `release.sh`'s default. Back up the private key
+   (`generate_keys -x <file>`, then into a password manager). Without it, updates stop.
+2. A "Developer ID Application" certificate (Xcode → Settings → Accounts → Manage Certificates), and
    `xcrun notarytool store-credentials <profile>`: that profile name is `NOTARY_PROFILE`.
-3. A tap repo, `FlywheelStudio/homebrew-tap`, for `Casks/gitwork.rb`.
+3. Tap repo: done 2026-12-08, https://github.com/FlywheelStudio/homebrew-tap (`Casks/gitwork.rb`).
 
 Each release, from an up-to-date `main`:
-`VERSION=X.Y.Z DEVELOPER_ID=… NOTARY_PROFILE=… SPARKLE_PUBLIC_KEY=… apps/mac/scripts/release.sh`,
+`VERSION=X.Y.Z DEVELOPER_ID=… NOTARY_PROFILE=… apps/mac/scripts/release.sh`,
 check the output, rerun with `--publish`, then commit the printed cask to the tap.
 `SKIP_NOTARIZE=1` rehearses without an Apple account and refuses `--publish`.
 
