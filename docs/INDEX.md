@@ -49,8 +49,9 @@
 | 037 | ["Rich text" is a live preview over the source, not WYSIWYG](decisions/037-rich-text-view.md) |
 | 038 | [Docs show each repo's whole tree, loaded automatically](decisions/038-whole-repo-tree.md) |
 | 040 | [Mac app v1: one SwiftPM package, code sign-in, poll only while active](decisions/040-mac-app-v1.md) |
-| 041 | [Liquid Glass by default; styles and themes per user](decisions/041-liquid-glass-user-styles.md) |
-| 042 | [The Mac app requires macOS 26](decisions/042-mac-minimum-macos-26.md) |
+| 041 | [Mac app updates through Sparkle, checked on activation](decisions/041-mac-updates-sparkle.md) |
+| 042 | [Liquid Glass by default; styles and themes per user](decisions/042-liquid-glass-user-styles.md) |
+| 043 | [The Mac app requires macOS 26](decisions/043-mac-minimum-macos-26.md) |
 
 ## Features
 
@@ -66,4 +67,4 @@
 | [features/keyboard.md](features/keyboard.md) | Shared keymap, command menu, pickers, bulk edit with undo, shortcut sheet. |
 | [features/shell.md](features/shell.md) | Workspace layout and sidebar, grouped virtualized list, dense cards, write-path line, dark mode. |
 | [features/docs.md](features/docs.md) | Repo trees (whole repo by default), rich-text editor, frontmatter panel, images, commits, PR fallback, conflicts, presence. |
-| [features/mac-app.md](features/mac-app.md) | Mac app v1: sign-in, list, kanban, TextKit 2 docs editor, offline cache and drafts, measured speed. |
+| [features/mac-app.md](features/mac-app.md) | Mac app: sign-in, list, kanban, TextKit 2 docs editor, offline cache and drafts, Sparkle updates, releases, measured speed. |

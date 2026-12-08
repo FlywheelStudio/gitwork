@@ -1,4 +1,4 @@
-# 041 — Liquid Glass by default; styles and themes per user
+# 042 — Liquid Glass by default; styles and themes per user
 
 Date: 2026-12-08 · Status: Accepted
 
@@ -28,4 +28,4 @@ customize it. The owner named the Rex terminal's style options as the model.
 - The pre-paint script reads a `gw_ui` cookie, so the page does not flash the wrong theme.
 - The speed budgets must hold with Glass on.
 - Liquid Glass on the Mac needs macOS 26. The owner raised the Mac app's minimum to macOS 26
-  (decision 042), so the Mac app needs no fallback.
+  (decision 043), so the Mac app needs no fallback.

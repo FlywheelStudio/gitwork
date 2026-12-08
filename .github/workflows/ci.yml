@@ -45,6 +45,9 @@ jobs:
       - run: swift --version
       - run: swift test --disable-index-store
         working-directory: apps/mac
+      # The .app assembles, embeds Sparkle and passes a strict signature check (ad-hoc).
+      - run: ARCHS=arm64 scripts/bundle.sh
+        working-directory: apps/mac
 
   # The Phase 7 exit check, minus GitHub: build the Docker image, start it on an empty volume, and
   # sign in as the instance admin.

@@ -1,7 +1,8 @@
 # Gitwork for Mac
 
 Native macOS client for any Gitwork server: list, kanban, task panel, docs editor, offline reads and
-doc drafts. AppKit + TextKit 2, macOS 26+. Talks only to `/api/v1` and Better Auth. Decisions 013, 040, 042.
+doc drafts, Sparkle updates. AppKit + TextKit 2, macOS 26+. Talks only to `/api/v1` and Better Auth.
+Decisions 013, 040, 041, 043.
 
 ## Commands
 
@@ -13,13 +14,15 @@ swift build --disable-index-store --scratch-path ~/Library/Caches/gitwork-mac
 SIGN_IDENTITY="Apple Development: …" scripts/bundle.sh   # → ~/Library/Caches/gitwork-mac/dist/Gitwork.app
 open ~/Library/Caches/gitwork-mac/dist/Gitwork.app
 node ../../packages/core/scripts/export-keymap.mjs        # after any change to packages/core/src/keymap.ts
+VERSION=0.2.0 scripts/release.sh [--publish]              # release from main; dry run without --publish
 ```
 
 - Sign local builds with `SIGN_IDENTITY` (an Apple Development certificate). An ad-hoc signature
   changes on every build, so the Keychain asks again for the session token.
 - `DEVELOPER_ID` signs a release build (hardened runtime, timestamp). `ARCHS` defaults to
   `arm64 x86_64`; `VERSION` and `BUILD` fill Info.plist.
-- `--perf` prints launch timings; `--perf-active` also runs the active-only timers without focus
+- `SPARKLE_PUBLIC_KEY` turns the updater on. Without it the build has no updater.
+- `--perf` prints launch timings and updater events; `--perf-active` also runs the active-only timers without focus
   (a terminal-launched app cannot take focus), to measure the poll's CPU.
 
 ## Local server with demo data
@@ -52,5 +55,6 @@ scripts/bundle.sh     Builds, assembles, strips and signs the .app
 - The editor must leave untouched bytes identical. The fixture suite runs at the string level and
   through `DocTextView`; never weaken either.
 - No timers while the app is inactive. Anything periodic starts in `appBecameActive`.
-- No third-party packages without the owner's yes (Sparkle is pending).
+- Sparkle is the only third-party package (decision 041). Add no other without the owner's yes.
+- Never generate, print or commit the Sparkle private key; it lives in the owner's Keychain.
 - Every server call goes through `APIClient`; the server does the permission checks.

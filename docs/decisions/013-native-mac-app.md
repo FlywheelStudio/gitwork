@@ -1,6 +1,6 @@
 # 013 — Native Mac app
 
-Date: 2026-10-15 · Status: Accepted; the macOS 14 minimum is superseded by [042](042-mac-minimum-macos-26.md)
+Date: 2026-10-15 · Status: Accepted; the macOS 14 minimum is superseded by [043](043-mac-minimum-macos-26.md)
 
 ## Context
 The owner wants an ultra-fast, light native app, like flo-state (AppKit + TextKit 2, Sparkle,

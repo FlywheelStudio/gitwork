@@ -1,15 +1,16 @@
-# 042 — The Mac app requires macOS 26
+# 043 — The Mac app requires macOS 26
 
 Date: 2026-12-08 · Status: Accepted (owner: "set it at macos 26") · Supersedes the macOS 14
 minimum in [013](013-native-mac-app.md) and the CI runner in [040](040-mac-app-v1.md)
 
 ## Context
-Decision 041 makes Liquid Glass the default look. On the Mac, Liquid Glass (`NSGlassEffectView`)
+Decision 042 makes Liquid Glass the default look. On the Mac, Liquid Glass (`NSGlassEffectView`)
 needs macOS 26. With a macOS 14 minimum, the app would need a second, older look for 14–25.
 
 ## Decision
 - The Mac app's minimum is macOS 26: `.macOS(.v26)` in `apps/mac/Package.swift` (Swift tools 6.2,
   the first that knows `.v26`) and `LSMinimumSystemVersion` 26.0 in `Info.plist`.
+- The Homebrew cask (`apps/mac/packaging/gitwork.rb`) says `depends_on macos: ">= :tahoe"`.
 - CI runs the Swift suite on the `macos-26` runner. A `macos-15` runner cannot run a binary built
   for macOS 26.
 

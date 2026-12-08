@@ -1,6 +1,6 @@
 # Design system
 
-Status: spec, not built. Decision [041](decisions/041-liquid-glass-user-styles.md). Applies to the
+Status: spec, not built. Decision [042](decisions/042-liquid-glass-user-styles.md). Applies to the
 web app and the Mac app.
 
 Gitwork looks like Apple's Liquid Glass by default. Each user can change how it looks. The
@@ -183,7 +183,7 @@ The virtualized list reads `--gw-row` for its row height, so the measure and the
 
 ## Mac
 
-The Mac app requires macOS 26 (decision 042), so every Mac has Liquid Glass. No fallback.
+The Mac app requires macOS 26 (decision 043), so every Mac has Liquid Glass. No fallback.
 
 | Style | AppKit |
 |---|---|
