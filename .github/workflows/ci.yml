@@ -38,7 +38,7 @@ jobs:
   # The Phase 6 exit check: the shared round-trip fixtures pass in Swift, at the string level and
   # through the app's TextKit 2 editor. No dependencies to resolve; no Node needed.
   mac:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4

@@ -1,7 +1,7 @@
 # 040 — Mac app v1: one SwiftPM package, code sign-in, poll only while active
 
 Date: 2026-12-08 · Status: Accepted (owner: "build gitwork as a macos app. make it LIGHTNING fast,
-low CPU usage. like flo-state.") · Builds on 013 and 014 · Sparkle: superseded by 041
+low CPU usage. like flo-state.") · Builds on 013 and 014 · Sparkle: superseded by 041 · The macOS minimum and the `macos-15` CI runner: superseded by [043](043-mac-minimum-macos-26.md)
 
 ## Context
 Decision 013 set the Mac app's shape (AppKit, TextKit 2, docs + list + kanban, offline reads and doc

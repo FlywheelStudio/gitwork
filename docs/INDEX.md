@@ -5,6 +5,7 @@
 | [STATE.md](STATE.md) | Status board: in progress, completed, backlog. |
 | [spec.md](spec.md) | v1 product spec: glossary, roles, write path, architecture, build phases, risks. |
 | [roadmap.md](roadmap.md) | Plan: self-host release, Linear-class speed, keyboard, UI, parity matrix. Accepted 2026-11-10. |
+| [design.md](design.md) | Design system: Liquid Glass by default, per-user styles, themes, density; tokens; app icon. |
 
 ## Decisions
 
@@ -49,6 +50,8 @@
 | 038 | [Docs show each repo's whole tree, loaded automatically](decisions/038-whole-repo-tree.md) |
 | 040 | [Mac app v1: one SwiftPM package, code sign-in, poll only while active](decisions/040-mac-app-v1.md) |
 | 041 | [Mac app updates through Sparkle, checked on activation](decisions/041-mac-updates-sparkle.md) |
+| 042 | [Liquid Glass by default; styles and themes per user](decisions/042-liquid-glass-user-styles.md) |
+| 043 | [The Mac app requires macOS 26](decisions/043-mac-minimum-macos-26.md) |
 
 ## Features
 

@@ -1,11 +1,11 @@
-// swift-tools-version: 6.0
-// Gitwork for Mac (decisions 013, 040, 041): AppKit + TextKit 2, no web view, no SwiftUI. One
+// swift-tools-version: 6.2
+// Gitwork for Mac (decisions 013, 040, 041, 043): AppKit + TextKit 2, no web view, no SwiftUI. One
 // third-party package: Sparkle, for updates (decision 041). Build the .app with scripts/bundle.sh.
 import PackageDescription
 
 let package = Package(
     name: "GitworkMac",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS(.v26)],
     products: [
         .executable(name: "Gitwork", targets: ["GitworkApp"]),
     ],

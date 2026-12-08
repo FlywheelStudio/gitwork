@@ -10,7 +10,7 @@ markdown. People without GitHub accounts get role-based access.
   Workers through OpenNext, or to any Node host (decisions 001, 002).
 - **Database:** SQLite through Drizzle — D1 on Cloudflare, a SQLite file elsewhere (decision 003).
 - **Auth:** Better Auth, magic link first (decision 005).
-- **Mac:** native AppKit + TextKit 2, macOS 14+ (decisions 013, 040).
+- **Mac:** native AppKit + TextKit 2, macOS 26+ (decisions 013, 040, 041, 043).
 - **Tests:** Vitest for unit and integration, Playwright for E2E, Swift Testing for the Mac app (`pnpm test:mac`).
 - **Package manager:** pnpm.
 

@@ -65,7 +65,7 @@ With Sparkle (2026-12-08, same machine, interleaved): first rows painted, median
 without and 312 ms with; background CPU 0.01 s in 60 s; memory 25.2 MB. No measurable cost.
 
 ## Testing
-- `pnpm test:mac` (CI: the `mac` job on `macos-15`).
+- `pnpm test:mac` (CI: the `mac` job on `macos-26`).
 - `RoundTripTests`: every case in `packages/core/fixtures/docs/round-trip.json` at the string level.
 - `EditorRoundTripTests`: the same cases through `DocTextView`, each op typed as an editor edit with
   the styler running. Also Return and paste separators, no substitutions, styling never changes text.
