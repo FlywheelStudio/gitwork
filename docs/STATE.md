@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-11-19
+Last updated: 2026-12-08
 
 ## Resume here
 
@@ -25,6 +25,11 @@ open, waiting for the owner's merge. Production runs PR #16 (deployed 2026-11-19
 
 First Cloudflare deploy (blocked on the owner's account steps, above).
 
+Phase 6 — Mac app v1, moved ahead of the live check and Track E at the owner's request (decision
+040): `feature/mac-app`, PR open, waiting for the owner's merge. Built, tested and measured; see
+[features/mac-app.md](features/mac-app.md). Owner steps left: the Sparkle yes or no, Developer ID
+signing, notarization and the Homebrew cask.
+
 ## Completed
 
 | Item | Date | Doc |
@@ -48,7 +53,8 @@ Order: `docs/roadmap.md` (decisions 023–033).
 0. Live GitHub check on the deployed instance (gate for Track E and Phase 4).
 1. Track E tier 1 — Triage, My tasks, priority/estimate/labels/assignees edits, comments, saved
    views, inbox (merges Phase 5).
-2. Phase 6 — Mac app v1 (reuse `packages/core/fixtures/docs/`)
+2. Mac app after v1: notifications (after the inbox), estimate/due/cycle edits, timeline (1.1),
+   Sparkle, Developer ID release and Homebrew cask (decision 040).
 3. Deploy to Cloudflare button (needs the app isolated in one folder; see features/self-host.md)
 
 Chores:

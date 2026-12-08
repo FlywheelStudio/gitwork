@@ -20,7 +20,7 @@
     "preview": "pnpm --filter @gitwork/web preview",
     "deploy:cf": "pnpm --filter @gitwork/web cf:deploy",
     "export:keymap": "node packages/core/scripts/export-keymap.mjs",
-    "test:mac": "cd apps/mac && swift test --scratch-path \"${SWIFT_SCRATCH:-$HOME/Library/Caches/gitwork-mac}\""
+    "test:mac": "cd apps/mac && swift test --disable-index-store --scratch-path \"${SWIFT_SCRATCH:-$HOME/Library/Caches/gitwork-mac}\""
   },
   "devDependencies": {
     "eslint": "9.39.5",

@@ -1,5 +1,5 @@
 // swift-tools-version: 6.0
-// Gitwork for Mac (decision 013, docs/decisions/039-mac-app-v1.md): AppKit + TextKit 2, no web view, no
+// Gitwork for Mac (decision 013, docs/decisions/040-mac-app-v1.md): AppKit + TextKit 2, no web view, no
 // SwiftUI, no third-party packages. Build the .app with scripts/bundle.sh.
 import PackageDescription
 
