@@ -32,7 +32,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidBecomeActive(_ notification: Notification) { model?.appBecameActive() }
-    func applicationDidResignActive(_ notification: Notification) { model?.appResignedActive() }
+    func applicationDidResignActive(_ notification: Notification) {
+        if !Perf.forceActive { model?.appResignedActive() }
+    }
 
     func applicationWillTerminate(_ notification: Notification) {
         mainWindow?.saveDraftsNow()
@@ -51,7 +53,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         mainWindow = wc
         wc.showWindow(nil)
         model.start()
-        if NSApp.isActive { model.appBecameActive() }
+        if NSApp.isActive || Perf.forceActive { model.appBecameActive() }
     }
 
     private func signedOut() {
@@ -112,7 +114,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 /// Launch timing for `--perf` runs: prints milliseconds since process start.
 enum Perf {
-    static let enabled = CommandLine.arguments.contains("--perf")
+    static let enabled = CommandLine.arguments.contains("--perf") || forceActive
+    /// `--perf-active`: run the active-state timers (sync poll) without focus, to measure their
+    /// cost from a script. macOS does not let a launched app take focus from the user's app.
+    static let forceActive = CommandLine.arguments.contains("--perf-active")
     private static let start: Double = {
         var info = kinfo_proc()
         var size = MemoryLayout<kinfo_proc>.stride

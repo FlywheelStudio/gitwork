@@ -35,17 +35,23 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
                               styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
         window.title = "Gitwork"
         window.titlebarAppearsTransparent = true
+        window.titleVisibility = .hidden
         window.minSize = NSSize(width: 720, height: 420)
         window.tabbingMode = .disallowed
         window.isReleasedWhenClosed = false
         super.init(window: window)
         window.delegate = self
         build()
+        // Setting the content view controller sized the window to its views' minimum.
+        if !window.setFrameUsingName("GitworkMain") {
+            window.setContentSize(NSSize(width: 1180, height: 760))
+            window.center()
+        }
         window.setFrameAutosaveName("GitworkMain")
-        if !window.setFrameUsingName("GitworkMain") { window.center() }
         if UserDefaults.standard.string(forKey: "view") == "board" { content = .board }
         wire()
         render()
+        sidebar.selectView(board: content == .board)
         installKeyRouter()
     }
 
@@ -142,8 +148,12 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         switch store.snapshot?.board {
         case .linked(let board)?:
             if !board.board.available { showEmpty("The board is not available. It may have been deleted on GitHub, or the GitHub App lost access.") }
-            else {
+            else if case .doc = content {
                 empty.isHidden = true
+            } else {
+                empty.isHidden = true
+                list.view.isHidden = content != .list
+                kanban.view.isHidden = content != .board
                 if content == .list { list.update(board, query: query) }
                 if content == .board { kanban.update(board, query: query) }
             }

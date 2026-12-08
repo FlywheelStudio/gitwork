@@ -214,12 +214,15 @@ final class TaskCell: NSTableCellView {
         super.layout()
         let h = bounds.height, w = bounds.width
         dot.frame = NSRect(x: 14, y: (h - 10) / 2, width: 10, height: 10)
-        let lineH: CGFloat = 17
-        let y = (h - lineH) / 2
-        ref.frame = NSRect(x: 32, y: y, width: 78, height: lineH)
+        // Each label centered on its own height, so the small mono id shares the title's middle.
+        let centered = { (f: NSTextField, x: CGFloat, width: CGFloat) in
+            let lh = f.cell?.cellSize.height ?? 17
+            f.frame = NSRect(x: x, y: ((h - lh) / 2).rounded(), width: width, height: lh)
+        }
+        centered(ref, 32, 78)
         meta.sizeToFit()
         let metaW = min(meta.frame.width, 180)
-        meta.frame = NSRect(x: w - metaW - 14, y: y, width: metaW, height: lineH)
-        title.frame = NSRect(x: 112, y: y, width: max(0, meta.frame.minX - 124), height: lineH)
+        centered(meta, w - metaW - 14, metaW)
+        centered(title, 112, max(0, w - metaW - 14 - 124))
     }
 }

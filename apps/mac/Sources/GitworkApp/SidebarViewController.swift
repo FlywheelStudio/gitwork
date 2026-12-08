@@ -144,7 +144,7 @@ final class SidebarViewController: NSViewController, NSOutlineViewDataSource, NS
         return docs.repos.map { repo in
             let node = Node(.repo, repo.fullName.split(separator: "/").last.map(String.init) ?? repo.fullName, repo: repo.repoNodeId)
             if repo.status != "ok" {
-                node.children = [Node(.file, repo.status == "unsynced" ? "Loading from GitHub…" : repo.status == "missing" ? "No such folder" : "Unavailable")]
+                node.children = [Node(.file, repo.status == "unsynced" ? "Not loaded from GitHub yet" : repo.status == "missing" ? "No such folder" : "Unavailable")]
                 return node
             }
             var folders: [String: Node] = ["": node]

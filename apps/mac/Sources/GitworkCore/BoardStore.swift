@@ -85,8 +85,11 @@ public final class BoardStore {
                 emit()
                 return
             }
+            let first = lastSyncedAt == nil
+            let hadError = lastError != nil
             lastError = nil
             lastSyncedAt = Date()
+            if result == nil && (first || hadError) { emit() }
             if let result {
                 base = result.snapshot
                 etag = result.etag
