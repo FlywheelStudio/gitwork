@@ -8,7 +8,8 @@
 # Needs:
 #   DEVELOPER_ID         "Developer ID Application: …" (Keychain)
 #   NOTARY_PROFILE       a profile from `xcrun notarytool store-credentials`
-#   SPARKLE_PUBLIC_KEY   the base64 public key `generate_keys` printed
+#   SPARKLE_PUBLIC_KEY   defaults to the release key below (public; the private half is in the
+#                        owner's login Keychain, from `generate_keys`)
 #   the EdDSA private key: in the login Keychain (generate_keys), or SPARKLE_KEY_FILE
 # Rehearsal without an Apple account: SKIP_NOTARIZE=1 with SIGN_IDENTITY (never publishable).
 set -euo pipefail
@@ -18,7 +19,7 @@ PUBLISH=0
 [[ "${1:-}" == "--publish" ]] && PUBLISH=1
 : "${VERSION:?set VERSION, e.g. VERSION=0.2.0}"
 [[ "$VERSION" =~ '^[0-9]+\.[0-9]+\.[0-9]+$' ]] || { echo "VERSION must be X.Y.Z" >&2; exit 1; }
-: "${SPARKLE_PUBLIC_KEY:?set SPARKLE_PUBLIC_KEY}"
+export SPARKLE_PUBLIC_KEY="${SPARKLE_PUBLIC_KEY:-MSO7nA041TxCs1CJHPuGvwN+X2bvCzQIadWqvWwcdio=}"
 if [[ -n "${SKIP_NOTARIZE:-}" ]]; then
   (( PUBLISH )) && { echo "SKIP_NOTARIZE builds are never published" >&2; exit 1; }
 else
