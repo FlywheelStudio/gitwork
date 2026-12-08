@@ -2,7 +2,7 @@ import AppKit
 import GitworkCore
 
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     private var mainWindow: MainWindowController?
     private var signInWindow: SignInWindowController?
     private(set) var model: AppModel?
@@ -22,6 +22,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             showSignIn()
         }
         Perf.mark("didFinishLaunching")
+        Updater.shared.startSoon()
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
@@ -31,7 +32,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return true
     }
 
-    func applicationDidBecomeActive(_ notification: Notification) { model?.appBecameActive() }
+    func applicationDidBecomeActive(_ notification: Notification) {
+        model?.appBecameActive()
+        Updater.shared.appBecameActive()
+    }
     func applicationDidResignActive(_ notification: Notification) {
         if !Perf.forceActive { model?.appResignedActive() }
     }
@@ -102,6 +106,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             guard alert.runModal() == .alertSecondButtonReturn else { return }
         }
         model.signOut()
+    }
+
+    @objc func checkForUpdates(_ sender: Any?) { Updater.shared.checkNow() }
+
+    @objc func toggleAutomaticUpdates(_ sender: Any?) { Updater.shared.automaticChecks.toggle() }
+
+    func validateMenuItem(_ item: NSMenuItem) -> Bool {
+        switch item.action {
+        case #selector(checkForUpdates(_:)):
+            return Updater.shared.canCheck
+        case #selector(toggleAutomaticUpdates(_:)):
+            item.state = Updater.shared.automaticChecks ? .on : .off
+            return Updater.shared.isAvailable
+        case #selector(signOut(_:)), #selector(openWeb(_:)):
+            return model != nil
+        default:
+            return true
+        }
     }
 
     @objc func openWeb(_ sender: Any?) {
