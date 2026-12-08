@@ -25,10 +25,9 @@ open, waiting for the owner's merge. Production runs PR #16 (deployed 2026-11-19
 
 First Cloudflare deploy (blocked on the owner's account steps, above).
 
-Mac app updates through Sparkle and the release script (decision 041): `feature/mac-sparkle`, PR
-open, waiting for the owner's merge. Owner steps before the first public build: generate the
-Sparkle key, Developer ID certificate and notary profile, a Homebrew tap repo
-([features/mac-app.md](features/mac-app.md) → Releasing).
+First Mac release: waiting on the owner's steps. Generate the Sparkle key, get a Developer ID
+certificate and notary profile, and create a Homebrew tap repo
+([features/mac-app.md](features/mac-app.md) → Releasing). Then run `apps/mac/scripts/release.sh`.
 
 ## Completed
 
@@ -46,6 +45,7 @@ Sparkle key, Developer ID certificate and notary profile, a Homebrew tap repo
 | Timeline virtualization, roadmap B6 (PR #11) | 2026-11-10 | [features/shell.md](features/shell.md) |
 | Phase 4 — Docs on web (decisions 035–037; PR #16) | 2026-11-19 | [features/docs.md](features/docs.md) |
 | Phase 6 — Mac app v1 (decision 040; PR #20) | 2026-12-08 | [features/mac-app.md](features/mac-app.md) |
+| Mac app updates through Sparkle, release script (decision 041; PR #22) | 2026-12-08 | [features/mac-app.md](features/mac-app.md) |
 
 ## Backlog
 
