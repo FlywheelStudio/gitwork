@@ -9,6 +9,8 @@ enum MainMenu {
 
         let appMenu = NSMenu()
         appMenu.addItem(withTitle: "About Gitwork", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: "Check for Updates…", action: #selector(AppDelegate.checkForUpdates(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: "Check for Updates Automatically", action: #selector(AppDelegate.toggleAutomaticUpdates(_:)), keyEquivalent: "")
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: "Open in Browser", action: #selector(AppDelegate.openWeb(_:)), keyEquivalent: "")
         appMenu.addItem(withTitle: "Sign Out…", action: #selector(AppDelegate.signOut(_:)), keyEquivalent: "")

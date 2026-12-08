@@ -25,10 +25,10 @@ open, waiting for the owner's merge. Production runs PR #16 (deployed 2026-11-19
 
 First Cloudflare deploy (blocked on the owner's account steps, above).
 
-Phase 6 — Mac app v1, moved ahead of the live check and Track E at the owner's request (decision
-040): `feature/mac-app`, PR open, waiting for the owner's merge. Built, tested and measured; see
-[features/mac-app.md](features/mac-app.md). Owner steps left: the Sparkle yes or no, Developer ID
-signing, notarization and the Homebrew cask.
+Mac app updates through Sparkle and the release script (decision 041): `feature/mac-sparkle`, PR
+open, waiting for the owner's merge. Owner steps before the first public build: generate the
+Sparkle key, Developer ID certificate and notary profile, a Homebrew tap repo
+([features/mac-app.md](features/mac-app.md) → Releasing).
 
 ## Completed
 
@@ -45,6 +45,7 @@ signing, notarization and the Homebrew cask.
 | Track D — App shell and clear UI (PR #10) | 2026-11-10 | [features/shell.md](features/shell.md) |
 | Timeline virtualization, roadmap B6 (PR #11) | 2026-11-10 | [features/shell.md](features/shell.md) |
 | Phase 4 — Docs on web (decisions 035–037; PR #16) | 2026-11-19 | [features/docs.md](features/docs.md) |
+| Phase 6 — Mac app v1 (decision 040; PR #20) | 2026-12-08 | [features/mac-app.md](features/mac-app.md) |
 
 ## Backlog
 
@@ -54,7 +55,7 @@ Order: `docs/roadmap.md` (decisions 023–033).
 1. Track E tier 1 — Triage, My tasks, priority/estimate/labels/assignees edits, comments, saved
    views, inbox (merges Phase 5).
 2. Mac app after v1: notifications (after the inbox), estimate/due/cycle edits, timeline (1.1),
-   Sparkle, Developer ID release and Homebrew cask (decision 040).
+   first public release (decision 041).
 3. Deploy to Cloudflare button (needs the app isolated in one folder; see features/self-host.md)
 
 Chores:
