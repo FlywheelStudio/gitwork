@@ -93,14 +93,17 @@ public struct DocDraft: Codable, Sendable, Equatable {
     public var baseSha: String
     public var text: String
     public var savedAt: Date
+    /// The user asked to save while offline: save it to GitHub on reconnect.
+    public var queued: Bool
 
-    public init(workspace: String, repo: String, path: String, baseSha: String, text: String, savedAt: Date = Date()) {
+    public init(workspace: String, repo: String, path: String, baseSha: String, text: String, savedAt: Date = Date(), queued: Bool = false) {
         self.workspace = workspace
         self.repo = repo
         self.path = path
         self.baseSha = baseSha
         self.text = text
         self.savedAt = savedAt
+        self.queued = queued
     }
 }
 

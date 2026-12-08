@@ -1,7 +1,7 @@
 import Foundation
 
 /// An `/api/v1` error: `{ error: { code, message, ...data } }` (packages/server/src/api/router.ts).
-public struct APIError: Error, Sendable, CustomStringConvertible {
+public struct APIError: Error, Sendable, Equatable, CustomStringConvertible {
     public var status: Int
     public var code: String
     public var message: String
@@ -263,4 +263,16 @@ struct AnyKey: CodingKey {
     init(_ s: String) { stringValue = s }
     init?(stringValue: String) { self.stringValue = stringValue }
     init?(intValue: Int) { nil }
+}
+
+/// `catch` inside a `Task {}` closure sees `any Error`, not the typed `APIError` the client
+/// throws. These forward to the APIError, or describe any other error the same way.
+extension Error {
+    public var apiError: APIError {
+        self as? APIError ?? APIError(status: 0, code: "unknown", message: localizedDescription, body: Data())
+    }
+
+    public var message: String { apiError.message }
+    public var isOffline: Bool { apiError.isOffline }
+    public var isUnauthenticated: Bool { apiError.isUnauthenticated }
 }

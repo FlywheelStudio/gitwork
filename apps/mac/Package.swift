@@ -13,7 +13,7 @@ let package = Package(
         // Foundation only: models, API client, store, text port, keymap. Testable without AppKit.
         .target(name: "GitworkCore"),
         .executableTarget(name: "GitworkApp", dependencies: ["GitworkCore"]),
-        .testTarget(name: "GitworkCoreTests", dependencies: ["GitworkCore"]),
+        .testTarget(name: "GitworkCoreTests", dependencies: ["GitworkCore"], exclude: ["Fixtures"]),
         // The editor half of the round-trip suite, through a real TextKit 2 NSTextView.
         .testTarget(name: "GitworkAppTests", dependencies: ["GitworkApp", "GitworkCore"]),
     ]

@@ -1,0 +1,205 @@
+{
+ "role": "owner",
+ "canWrite": true,
+ "viewer": {
+  "githubLinked": false
+ },
+ "board": {
+  "linked": true,
+  "board": {
+   "title": "Demo board",
+   "url": "https://github.com/orgs/demo/projects/1",
+   "available": true
+  },
+  "repos": [
+   {
+    "nodeId": "R_demo",
+    "fullName": "demo/app"
+   },
+   {
+    "nodeId": "R_demo_docs",
+    "fullName": "demo/handbook"
+   }
+  ],
+  "fields": [
+   {
+    "id": "F_status",
+    "name": "Status",
+    "dataType": "SINGLE_SELECT",
+    "options": [
+     {
+      "id": "s-todo",
+      "name": "Todo",
+      "color": "GRAY"
+     },
+     {
+      "id": "s-doing",
+      "name": "In progress",
+      "color": "YELLOW"
+     },
+     {
+      "id": "s-review",
+      "name": "In review",
+      "color": "BLUE"
+     },
+     {
+      "id": "s-done",
+      "name": "Done",
+      "color": "GREEN"
+     }
+    ]
+   },
+   {
+    "id": "F_start",
+    "name": "Start date",
+    "dataType": "DATE"
+   },
+   {
+    "id": "F_target",
+    "name": "Target date",
+    "dataType": "DATE"
+   }
+  ],
+  "mapping": {
+   "kanbanFieldId": "F_status",
+   "startFieldId": "F_start",
+   "targetFieldId": "F_target",
+   "iterationFieldId": null
+  },
+  "tasks": [
+   {
+    "id": "PVTI_demo1",
+    "fields": {
+     "F_status": {
+      "type": "single_select",
+      "optionId": "s-doing",
+      "name": "In progress"
+     },
+     "F_start": {
+      "type": "date",
+      "date": "2026-12-02"
+     },
+     "F_target": {
+      "type": "date",
+      "date": "2026-12-05"
+     }
+    },
+    "parentId": null,
+    "blockedBy": [],
+    "kind": "issue",
+    "title": "Add timeline (1)",
+    "state": "open",
+    "stateReason": null,
+    "number": 1,
+    "repo": {
+     "nodeId": "R_demo",
+     "fullName": "demo/app"
+    },
+    "url": "https://github.com/demo/app/issues/1",
+    "labels": [],
+    "assignees": [],
+    "updatedAt": "2026-05-01T00:00:00.000Z"
+   },
+   {
+    "id": "PVTI_demo2",
+    "fields": {
+     "F_status": {
+      "type": "single_select",
+      "optionId": "s-review",
+      "name": "In review"
+     },
+     "F_start": {
+      "type": "date",
+      "date": "2026-12-03"
+     },
+     "F_target": {
+      "type": "date",
+      "date": "2026-12-06"
+     }
+    },
+    "parentId": null,
+    "blockedBy": [],
+    "kind": "issue",
+    "title": "Refactor invite email (2)",
+    "state": "open",
+    "stateReason": null,
+    "number": 2,
+    "repo": {
+     "nodeId": "R_demo",
+     "fullName": "demo/app"
+    },
+    "url": "https://github.com/demo/app/issues/2",
+    "labels": [],
+    "assignees": [],
+    "updatedAt": "2026-05-01T00:00:00.000Z"
+   },
+   {
+    "id": "PVTI_demo3",
+    "fields": {
+     "F_status": {
+      "type": "single_select",
+      "optionId": "s-done",
+      "name": "Done"
+     },
+     "F_start": {
+      "type": "date",
+      "date": "2026-12-04"
+     },
+     "F_target": {
+      "type": "date",
+      "date": "2026-12-07"
+     }
+    },
+    "parentId": null,
+    "blockedBy": [],
+    "kind": "issue",
+    "title": "Document audit log (3)",
+    "state": "open",
+    "stateReason": null,
+    "number": 3,
+    "repo": {
+     "nodeId": "R_demo",
+     "fullName": "demo/app"
+    },
+    "url": "https://github.com/demo/app/issues/3",
+    "labels": [],
+    "assignees": [],
+    "updatedAt": "2026-05-01T00:00:00.000Z"
+   },
+   {
+    "id": "PVTI_demo4",
+    "fields": {
+     "F_status": {
+      "type": "single_select",
+      "optionId": "s-todo",
+      "name": "Todo"
+     },
+     "F_start": {
+      "type": "date",
+      "date": "2026-12-05"
+     },
+     "F_target": {
+      "type": "date",
+      "date": "2026-12-08"
+     }
+    },
+    "parentId": null,
+    "blockedBy": [],
+    "kind": "issue",
+    "title": "Speed up webhook retry (4)",
+    "state": "open",
+    "stateReason": null,
+    "number": 4,
+    "repo": {
+     "nodeId": "R_demo",
+     "fullName": "demo/app"
+    },
+    "url": "https://github.com/demo/app/issues/4",
+    "labels": [],
+    "assignees": [],
+    "updatedAt": "2026-05-01T00:00:00.000Z"
+   }
+  ],
+  "lastRepoNodeId": null
+ }
+}
