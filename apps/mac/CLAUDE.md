@@ -1,7 +1,7 @@
 # Gitwork for Mac
 
 Native macOS client for any Gitwork server: list, kanban, task panel, docs editor, offline reads and
-doc drafts. AppKit + TextKit 2, macOS 14+. Talks only to `/api/v1` and Better Auth. Decisions 013, 040.
+doc drafts. AppKit + TextKit 2, macOS 26+. Talks only to `/api/v1` and Better Auth. Decisions 013, 040, 042.
 
 ## Commands
 

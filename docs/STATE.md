@@ -57,7 +57,8 @@ Order: `docs/roadmap.md` (decisions 023–033).
    Sparkle, Developer ID release and Homebrew cask (decision 040).
 3. Deploy to Cloudflare button (needs the app isolated in one folder; see features/self-host.md)
 4. Design system (decision 041, `docs/design.md`): themes, styles, density, per-user options,
-   glass chrome on web and Mac. App icon assets are done in `design/icon/`.
+   glass chrome on web and Mac. Done: the app icon (`design/icon/`, in the Mac app) and the macOS 26
+   minimum (decision 042).
 
 Chores:
 - **Docs, after the live GitHub check:** confirm the protected-branch refusal of

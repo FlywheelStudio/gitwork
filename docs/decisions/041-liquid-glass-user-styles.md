@@ -27,5 +27,5 @@ customize it. The owner named the Rex terminal's style options as the model.
 - New table `user_preferences` and `GET`/`PUT /api/v1/me/preferences`.
 - The pre-paint script reads a `gw_ui` cookie, so the page does not flash the wrong theme.
 - The speed budgets must hold with Glass on.
-- Liquid Glass on the Mac needs macOS 26. The Mac app keeps macOS 14 with an `NSVisualEffectView`
-  fallback unless the owner raises the minimum (open question in design.md).
+- Liquid Glass on the Mac needs macOS 26. The owner raised the Mac app's minimum to macOS 26
+  (decision 042), so the Mac app needs no fallback.

@@ -58,7 +58,7 @@ Native macOS client for any Gitwork server. Decisions 013 and 040. Build and run
 | App bundle | 1.0 MB |
 
 ## Testing
-- `pnpm test:mac` (CI: the `mac` job on `macos-15`).
+- `pnpm test:mac` (CI: the `mac` job on `macos-26`).
 - `RoundTripTests`: every case in `packages/core/fixtures/docs/round-trip.json` at the string level.
 - `EditorRoundTripTests`: the same cases through `DocTextView`, each op typed as an editor edit with
   the styler running. Also Return and paste separators, no substitutions, styling never changes text.

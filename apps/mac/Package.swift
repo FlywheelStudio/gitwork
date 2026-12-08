@@ -1,11 +1,11 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.2
 // Gitwork for Mac (decision 013, docs/decisions/040-mac-app-v1.md): AppKit + TextKit 2, no web view, no
 // SwiftUI, no third-party packages. Build the .app with scripts/bundle.sh.
 import PackageDescription
 
 let package = Package(
     name: "GitworkMac",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS(.v26)],
     products: [
         .executable(name: "Gitwork", targets: ["GitworkApp"]),
     ],

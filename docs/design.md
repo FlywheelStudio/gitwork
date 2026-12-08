@@ -183,23 +183,20 @@ The virtualized list reads `--gw-row` for its row height, so the measure and the
 
 ## Mac
 
-Decision 013 sets macOS 14 as the minimum (`Package.swift`: `.macOS(.v14)`). Liquid Glass needs
-macOS 26.
+The Mac app requires macOS 26 (decision 042), so every Mac has Liquid Glass. No fallback.
 
-| Style | macOS 26 and later | macOS 14–25 |
-|---|---|---|
-| Glass, Tinted Glass | `NSGlassEffectView` (`style`, `tintColor`, `cornerRadius`, `contentView`); nearby glass views share an `NSGlassEffectContainerView` | `NSVisualEffectView` (`.sidebar`, `.menu`, `.popover` materials, behind-window blending) |
-| Solid | Opaque `NSView` with theme colors | same |
-| System | System materials, no tint | `NSVisualEffectView`, no tint |
-| Classic | `NSVisualEffectView`, also on 26 | same |
+| Style | AppKit |
+|---|---|
+| Glass, Tinted Glass | `NSGlassEffectView` (`style`, `tintColor`, `cornerRadius`, `contentView`); nearby glass views share an `NSGlassEffectContainerView` |
+| Solid | Opaque `NSView` with theme colors |
+| System | System glass, no tint |
+| Classic | `NSVisualEffectView` (`.sidebar`, `.menu`, `.popover` materials, behind-window blending) |
 
 - Read `NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency` and
   `accessibilityDisplayShouldIncreaseContrast`; either one forces Solid. Observe
   `accessibilityDisplayOptionsDidChangeNotification`.
 - The Mac app reads the same user options from `/api/v1/me/preferences` and caches them for
   offline start.
-- **Open question for Erik:** keep macOS 14 with the fallback above (recommended), or raise the
-  minimum to macOS 26. Decision 013 stays as it is until Erik decides.
 
 ## Storage and API
 
@@ -241,9 +238,9 @@ Files in `design/icon/`:
 | File | Use |
 |---|---|
 | `layers/background.svg`, `layers/columns.svg`, `layers/glyph.svg` | Square 1024 layers, no mask, for Icon Composer (macOS 26). Apple: the system applies the rounded mask, and pre-masked layers spoil the specular highlights. |
-| `gitwork-icon.svg` | Master for macOS 14–25: draws its own rounded shape (824 px body, 100 px inset), rim and shadow. |
+| `gitwork-icon.svg` | Master for the `.icns`: draws its own rounded shape (824 px body, 100 px inset), rim and shadow. |
 | `gitwork-icon-1024.png` | The 1024 render of the master. |
-| `AppIcon.iconset/`, `AppIcon.icns` | All ten sizes, 16 to 1024. `apps/mac/scripts/bundle.sh` copies `apps/mac/Resources/AppIcon.icns` into the app. |
+| `AppIcon.iconset/`, `AppIcon.icns` | All ten sizes, 16 to 1024. A copy is `apps/mac/Resources/AppIcon.icns`, which `apps/mac/scripts/bundle.sh` puts in the app. Copy it again after a rebuild. |
 
 The mark: a git commit graph that forms a checkmark (three commits, two edges) over three faint
 board columns, on an indigo gradient. It uses no GitHub mark and no wordmark ("Gitwork" is a
