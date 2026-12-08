@@ -65,6 +65,16 @@ test("the sign-in link signs in only after a click", async ({ page }) => {
   const session = await page.request.get("/api/auth/get-session");
   expect(await session.json()).toBeNull();
 
+  // The same code can open the Mac app; the link carries it in the fragment only.
+  const appHref = await page.getByRole("link", { name: "Open in Gitwork for Mac" }).getAttribute("href");
+  const app = new URL(appHref!);
+  expect(app.protocol).toBe("gitwork:");
+  expect(app.search).toBe("");
+  const fragment = new URLSearchParams(app.hash.slice(1));
+  expect(fragment.get("server")).toBe(new URL(page.url()).origin);
+  expect(fragment.get("email")).toBe("linker@example.com");
+  expect(fragment.get("code")).toBe(new URLSearchParams(url.hash.slice(1)).get("code"));
+
   await page.getByRole("button", { name: "Continue as linker@example.com" }).click();
   await expect(page.getByRole("heading", { name: "Create your account" })).toBeVisible();
 });

@@ -10,8 +10,8 @@ markdown. People without GitHub accounts get role-based access.
   Workers through OpenNext, or to any Node host (decisions 001, 002).
 - **Database:** SQLite through Drizzle — D1 on Cloudflare, a SQLite file elsewhere (decision 003).
 - **Auth:** Better Auth, magic link first (decision 005).
-- **Mac:** native AppKit + TextKit 2, macOS 14+ (decision 013).
-- **Tests:** Vitest for unit and integration, Playwright for E2E, XCTest for the Mac app.
+- **Mac:** native AppKit + TextKit 2, macOS 14+ (decisions 013, 040).
+- **Tests:** Vitest for unit and integration, Playwright for E2E, Swift Testing for the Mac app (`pnpm test:mac`).
 - **Package manager:** pnpm.
 
 ## Commands
@@ -27,6 +27,8 @@ pnpm typecheck
 pnpm test           # Vitest; the DB contract runs on libsql and on D1 (wrangler getPlatformProxy)
 pnpm test:e2e       # Playwright against the Node runtime
 pnpm smoke          # scripts/smoke.sh: both runtimes end to end + Worker bundle scan
+pnpm test:mac       # Swift tests for apps/mac (macOS only)
+pnpm export:keymap  # regenerate the Mac keymap after editing packages/core/src/keymap.ts
 pnpm db:generate    # drizzle-kit: new migration from packages/db/src/schema.ts
 pnpm db:migrate     # apply migrations to the local SQLite file
 ```
@@ -35,7 +37,7 @@ pnpm db:migrate     # apply migrations to the local SQLite file
 
 ```
 apps/web        Next.js app, /api/v1 REST API, GitHub webhooks
-apps/mac        Native macOS app (AppKit + TextKit 2) — Phase 6, not created yet
+apps/mac        Native macOS app (AppKit + TextKit 2), SwiftPM; see apps/mac/CLAUDE.md
 packages/core   Pure domain logic: role matrix (permissions.ts), task visibility (visibility.ts), attribution
 packages/server DB- and auth-aware code: Better Auth factory, services, /api/v1 router, email
 packages/db     Drizzle schema + migrations (SQLite dialect), D1 and file drivers, test helpers

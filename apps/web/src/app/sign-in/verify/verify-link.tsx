@@ -10,7 +10,7 @@ import { authClient } from "@/lib/auth-client";
  */
 export function VerifyLink() {
   const router = useRouter();
-  const [link, setLink] = useState<{ email: string; code: string } | null>(null);
+  const [link, setLink] = useState<{ email: string; code: string; appLink: string } | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -18,10 +18,13 @@ export function VerifyLink() {
     const params = new URLSearchParams(window.location.hash.slice(1));
     const email = params.get("email");
     const code = params.get("code");
-    // Reading the fragment is a one-time sync from the browser URL into state.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (email && code) setLink({ email, code });
-    else setError("This sign-in link is incomplete. Request a new code.");
+    if (email && code) {
+      // The Mac app (decision 013) signs in from the same code. The fragment keeps it off servers.
+      const fragment = new URLSearchParams({ server: window.location.origin, email, code }).toString();
+      // Reading the fragment is a one-time sync from the browser URL into state.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setLink({ email, code, appLink: `gitwork://sign-in#${fragment}` });
+    } else setError("This sign-in link is incomplete. Request a new code.");
   }, []);
 
   async function continueSignIn() {
@@ -41,6 +44,14 @@ export function VerifyLink() {
         <Button onClick={continueSignIn} disabled={busy} className="w-full">
           Continue as {link.email}
         </Button>
+      )}
+      {link && (
+        <p className="text-center text-sm text-muted-foreground">
+          Signing in to the Mac app?{" "}
+          <a href={link.appLink} className="underline">
+            Open in Gitwork for Mac
+          </a>
+        </p>
       )}
       <ErrorText>{error}</ErrorText>
       {error && (

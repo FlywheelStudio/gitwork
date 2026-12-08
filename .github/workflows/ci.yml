@@ -18,6 +18,8 @@ jobs:
           node-version: 24
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
+      # The Mac app's keymap is generated from packages/core/src/keymap.ts; fail if it is stale.
+      - run: node packages/core/scripts/export-keymap.mjs --check
       - run: pnpm lint
       - run: pnpm typecheck
       # Unit tests run the DB contract on libsql and on D1 (workerd via wrangler).
@@ -32,6 +34,17 @@ jobs:
           retention-days: 7
       # Builds and serves both runtimes; fails if libsql reaches the Worker bundle.
       - run: pnpm smoke
+
+  # The Phase 6 exit check: the shared round-trip fixtures pass in Swift, at the string level and
+  # through the app's TextKit 2 editor. No dependencies to resolve; no Node needed.
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - run: swift test --disable-index-store
+        working-directory: apps/mac
 
   # The Phase 7 exit check, minus GitHub: build the Docker image, start it on an empty volume, and
   # sign in as the instance admin.
